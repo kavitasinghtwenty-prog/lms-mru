@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium LMS UI - Pro Edition</title>
+    <!-- System fonts used to strictly adhere to 'no external libraries' -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Theme Background -->
+    <div class="animated-bg">
+        <div class="gradient-blob shape-1"></div>
+        <div class="gradient-blob shape-2"></div>
+        <div class="gradient-blob shape-3"></div>
+    </div>
+
+    <!-- Global Loader -->
+    <div id="loader" class="loader-overlay active">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Container (Top Right) -->
+    <div id="toast-container" class="toast-top-right"></div>
+
+    <div id="app" class="hidden">
+        <!-- 1. Landing Page -->
+        <section id="landing-page" class="page active relative flex-center h-screen w-screen px-4">
+            <div class="glass-card text-center p-8 max-w-lg w-full slide-up-anim">
+                <div class="mb-6 flex-center text-primary">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="url(#primaryGradient)"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <defs>
+                            <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#8b5cf6" />
+                                <stop offset="100%" stop-color="#3b82f6" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-bold bg-clip-text mb-2">NexGen Library</h1>
+                <p class="text-muted text-sm mb-8">A beautiful, seamless approach to managing and borrowing literature.
+                </p>
+
+                <div class="flex flex-col sm-flex-row gap-4 justify-center">
+                    <button
+                        class="btn btn-primary flex-1 py-3 px-6 rounded-xl flex align-center justify-center gap-2 shadow-btn hover-lift transition-all"
+                        onclick="app.navigateTo('admin-login-page')">
+                        <span class="btn-text-content flex align-center gap-2">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                            Admin Portal
+                        </span>
+                        <div class="btn-spinner hidden"></div>
+                    </button>
+                    <button
+                        class="btn btn-glass flex-1 py-3 px-6 rounded-xl flex align-center justify-center gap-2 text-white hover-lift transition-all"
+                        onclick="app.navigateTo('user-auth-page')">
+                        <span class="btn-text-content flex align-center gap-2">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                            User Access
+                        </span>
+                        <div class="btn-spinner hidden"></div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Admin Login Page -->
+        <section id="admin-login-page" class="page relative flex-center h-screen w-screen px-4 hidden fade-in-section">
+            <div class="glass-card login-card w-full max-w-md p-8 slide-up-anim">
+                <button
+                    class="btn-text-muted mb-6 flex align-center gap-2 text-sm font-medium hover-text-primary transition-all"
+                    onclick="app.navigateTo('landing-page')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5" />
+                        <path d="m12 19-7-7 7-7" />
+                    </svg>
+                    Back to Home
+                </button>
+
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-white mb-2">Admin Login</h2>
+                    <p class="text-muted text-sm">Control panel access</p>
+                </div>
+
+                <form id="admin-login-form" onsubmit="app.loginAdmin(event)" autocomplete="off">
+                    <div class="form-group floating mb-6">
+                        <input type="text" id="admin-username" class="form-control" placeholder=" " required>
+                        <label for="admin-username">Username</label>
+                    </div>
+
+                    <div class="form-group floating mb-8 relative">
+                        <input type="password" id="admin-password" class="form-control pr-10" placeholder=" " required>
+                        <label for="admin-password">Password</label>
+                        <button type="button"
+                            class="toggle-password absolute right-3 top-1/2 transform-y-half text-muted hover-text-white transition-all bg-transparent border-0 cursor-pointer"
+                            onclick="app.togglePassword('admin-password', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button type="submit" id="admin-login-btn"
+                        class="btn btn-primary w-full py-3 rounded-xl font-bold shadow-btn hover-lift transition-all flex align-center justify-center gap-2">
+                        <span class="btn-text-content flex align-center gap-2">Authenticate <svg width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg></span>
+                        <div class="btn-spinner hidden"></div>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. User Login/Signup Page -->
+        <section id="user-auth-page" class="page relative flex-center h-screen w-screen px-4 hidden fade-in-section">
+            <div class="glass-card login-card w-full max-w-md p-8 slide-up-anim">
+                <button
+                    class="btn-text-muted mb-4 flex align-center gap-2 text-sm font-medium hover-text-primary transition-all"
+                    onclick="app.navigateTo('landing-page')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5" />
+                        <path d="m12 19-7-7 7-7" />
+                    </svg>
+                    Back
+                </button>
+
+                <div class="tabs-container bg-white/5 p-1 rounded-xl flex mb-8 border border-white/10 backdrop-blur-md">
+                    <button type="button"
+                        class="tab-btn flex-1 py-2 text-sm font-semibold rounded-lg text-white bg-white/10 shadow-sm active transition-all"
+                        onclick="app.switchAuthTab('login', this)">Sign In</button>
+                    <button type="button"
+                        class="tab-btn flex-1 py-2 text-sm font-semibold rounded-lg text-muted hover-text-white transition-all"
+                        onclick="app.switchAuthTab('signup', this)">Create Account</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="user-login-form" onsubmit="app.loginUser(event)" autocomplete="off">
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl font-bold text-white mb-2">Welcome Back</h2>
+                        <p class="text-muted text-sm">Sign in to your library account</p>
+                    </div>
+
+                    <div class="form-group floating mb-6">
+                        <input type="text" id="login-username" class="form-control" placeholder=" " required>
+                        <label for="login-username">Username</label>
+                    </div>
+
+                    <div class="form-group floating mb-8 relative">
+                        <input type="password" id="login-password" class="form-control pr-10" placeholder=" " required>
+                        <label for="login-password">Password</label>
+                        <button type="button"
+                            class="toggle-password absolute right-3 top-1/2 transform-y-half text-muted hover-text-white transition-all bg-transparent border-0 cursor-pointer"
+                            onclick="app.togglePassword('login-password', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button type="submit" id="user-login-btn"
+                        class="btn btn-primary w-full py-3 rounded-xl font-bold shadow-btn hover-lift transition-all flex align-center justify-center">
+                        <span class="btn-text-content">Sign In</span>
+                        <div class="btn-spinner hidden"></div>
+                    </button>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="user-signup-form" onsubmit="app.signupUser(event)" autocomplete="off" class="hidden">
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl font-bold text-white mb-2">Join Library</h2>
+                        <p class="text-muted text-sm">Create an account to borrow books</p>
+                    </div>
+
+                    <div class="form-group floating mb-6">
+                        <input type="text" id="signup-username" class="form-control" placeholder=" " required>
+                        <label for="signup-username">Username</label>
+                    </div>
+
+                    <div class="form-group floating mb-8 relative">
+                        <input type="password" id="signup-password" minlength="4" class="form-control pr-10"
+                            placeholder=" " required>
+                        <label for="signup-password">Password</label>
+                        <button type="button"
+                            class="toggle-password absolute right-3 top-1/2 transform-y-half text-muted hover-text-white transition-all bg-transparent border-0 cursor-pointer"
+                            onclick="app.togglePassword('signup-password', this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button type="submit" id="user-signup-btn"
+                        class="btn btn-primary w-full py-3 rounded-xl font-bold shadow-btn hover-lift transition-all flex align-center justify-center">
+                        <span class="btn-text-content">Create Account</span>
+                        <div class="btn-spinner hidden"></div>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 4. Admin Dashboard -->
+        <section id="admin-dashboard-page" class="page dashboard hidden h-screen w-screen flex fade-in-section">
+            <aside class="sidebar glass-sidebar flex flex-col w-64 border-r border-white/10 z-20 transition-transform">
+                <div class="p-6 border-b border-white/10 flex align-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-primary flex-center text-white font-bold">A</div>
+                    <span class="text-lg font-bold text-white tracking-wide">AdminPanel</span>
+                    <button class="menu-close sm-hidden ml-auto text-white bg-transparent border-0"
+                        onclick="app.toggleSidebar()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 6 6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <nav class="flex-1 p-4 overflow-y-auto flex flex-col gap-2">
+                    <p class="text-xs uppercase tracking-wider text-muted font-bold mb-2 ml-2">Menu</p>
+                    <button
+                        class="nav-btn active flex align-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left"
+                        onclick="app.switchAdminView('dashboard', this)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect width="7" height="9" x="3" y="3" rx="1" />
+                            <rect width="7" height="5" x="14" y="3" rx="1" />
+                            <rect width="7" height="9" x="14" y="12" rx="1" />
+                            <rect width="7" height="5" x="3" y="16" rx="1" />
+                        </svg>
+                        Dashboard
+                    </button>
+                    <button
+                        class="nav-btn flex align-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left"
+                        onclick="app.switchAdminView('books', this)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                        </svg>
+                        Books
+                    </button>
+                    <button
+                        class="nav-btn flex align-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left"
+                        onclick="app.switchAdminView('users', this)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        Users
+                    </button>
+                    <button
+                        class="nav-btn flex align-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left"
+                        onclick="app.switchAdminView('borrowed', this)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <path d="M16 13H8" />
+                            <path d="M16 17H8" />
+                            <path d="M10 9H8" />
+                        </svg>
+                        Borrowed
+                    </button>
+                    <div class="mt-auto pt-4 border-t border-white/10">
+                        <button
+                            class="nav-btn flex align-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left hover-bg-danger hover-text-danger text-danger border border-transparent hover-border-danger/50"
+                            onclick="app.logout()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" x2="9" y1="12" y2="12" />
+                            </svg>
+                            Switch Profile (Log Out)
+                        </button>
+                    </div>
+                </nav>
+            </aside>
+
+            <main class="flex-1 flex flex-col h-full overflow-hidden relative z-10 w-full">
+                <header class="h-20 glass-nav border-b border-white/10 flex align-center justify-between px-6 sm-px-10">
+                    <div class="flex align-center gap-4">
+                        <button class="menu-toggle sm-hidden text-white bg-transparent border-0 cursor-pointer"
+                            onclick="app.toggleSidebar()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="4" x2="20" y1="12" y2="12" />
+                                <line x1="4" x2="20" y1="6" y2="6" />
+                                <line x1="4" x2="20" y1="18" y2="18" />
+                            </svg>
+                        </button>
+                        <div>
+                            <h2 class="text-xl font-bold text-white mb-1" id="admin-topbar-title">Overview Dashboard
+                            </h2>
+                            <p class="text-xs text-muted">Welcome back, Administrator.</p>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown Navbar -->
+                    <div class="user-dropdown relative">
+                        <button
+                            class="user-avatar-btn flex align-center gap-3 bg-transparent border-0 cursor-pointer p-1 rounded-full hover-bg-white/5 transition-all"
+                            onclick="app.toggleDropdown('admin-dropdown')">
+                            <div class="text-right hidden sm-block">
+                                <p class="text-sm font-bold text-white m-0" id="admin-full-username">Administrator</p>
+                                <p class="text-xs text-primary m-0">Admin Role</p>
+                            </div>
+                            <div
+                                class="w-10 h-10 rounded-full border-2 border-primary/50 flex-center bg-white/10 text-white font-bold text-sm backdrop-blur-sm shadow-md">
+                                AD</div>
+                            <svg class="text-muted hidden sm-block" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+                        <div id="admin-dropdown"
+                            class="dropdown-menu absolute right-0 top-full mt-2 w-48 glass-panel border border-white/10 rounded-xl shadow-xl hidden flex-col py-2 z-50">
+                            <button
+                                class="dropdown-item flex align-center gap-2 px-4 py-2 text-sm text-danger hover-bg-white/10 transition-all bg-transparent border-0 w-full text-left cursor-pointer"
+                                onclick="app.logout()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" x2="9" y1="12" y2="12" />
+                                </svg>
+                                Log out
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="flex-1 overflow-y-auto p-4 sm-p-8 custom-scrollbar relative"
+                    onclick="app.closeDropdowns(event)">
+
+                    <!-- View: Dashboard -->
+                    <div id="admin-view-dashboard" class="view-content active fade-scale-in">
+                        <div class="grid grid-cols-1 sm-cols-2 lg-cols-3 gap-6 mb-8">
+                            <div
+                                class="stat-card p-6 rounded-2xl glass-panel relative overflow-hidden transition-all hover-transform border border-white/5">
+                                <div
+                                    class="absolute top-0 right-0 w-24 h-24 bg-primary/20 rounded-bl-full -mr-4 -mt-4 blur-xl">
+                                </div>
+                                <div class="flex justify-between align-start mb-4 relative z-10">
+                                    <div>
+                                        <p class="text-sm font-medium text-muted mb-1 uppercase tracking-wider">Total
+                                            Books</p>
+                                        <h3 class="text-4xl font-bold text-white" id="stat-total-books">0</h3>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-primary/20 text-primary flex-center shadow-lg">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="stat-card p-6 rounded-2xl glass-panel relative overflow-hidden transition-all hover-transform border border-white/5">
+                                <div
+                                    class="absolute top-0 right-0 w-24 h-24 bg-warning/20 rounded-bl-full -mr-4 -mt-4 blur-xl">
+                                </div>
+                                <div class="flex justify-between align-start mb-4 relative z-10">
+                                    <div>
+                                        <p class="text-sm font-medium text-muted mb-1 uppercase tracking-wider">Borrowed
+                                            Books</p>
+                                        <h3 class="text-4xl font-bold text-white" id="stat-borrowed-books">0</h3>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-warning/20 text-warning flex-center shadow-lg">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M12 2v20" />
+                                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="stat-card p-6 rounded-2xl glass-panel relative overflow-hidden transition-all hover-transform border border-white/5">
+                                <div
+                                    class="absolute top-0 right-0 w-24 h-24 bg-success/20 rounded-bl-full -mr-4 -mt-4 blur-xl">
+                                </div>
+                                <div class="flex justify-between align-start mb-4 relative z-10">
+                                    <div>
+                                        <p class="text-sm font-medium text-muted mb-1 uppercase tracking-wider">
+                                            Available Books</p>
+                                        <h3 class="text-4xl font-bold text-white" id="stat-available-books">0</h3>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-success/20 text-success flex-center shadow-lg">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="m9 12 2 2 4-4" />
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- View: Books -->
+                    <div id="admin-view-books" class="view-content hidden fade-scale-in">
+                        <div class="flex flex-col sm-flex-row justify-between align-center gap-4 mb-6">
+                            <div class="search-box relative w-full sm-flex-1 max-w-md">
+                                <svg class="absolute left-4 top-1/2 transform-y-half text-muted" width="18" height="18"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <path d="m21 21-4.3-4.3" />
+                                </svg>
+                                <input type="text" id="admin-search-book"
+                                    class="form-control glass-input pl-12 pr-4 py-3 w-full rounded-xl text-sm border border-white/10"
+                                    placeholder="Search books by title or author..." oninput="app.searchAdminBooks()">
+                            </div>
+                            <div class="form-group relative select-wrapper min-w-[160px]">
+                                <select id="admin-category-filter"
+                                    class="form-control glass-input px-4 py-3 rounded-xl text-sm border border-white/10 outline-none text-white cursor-pointer w-full"
+                                    onchange="app.searchAdminBooks()">
+                                    <option value="">All Categories</option>
+                                    <option value="Fiction">Fiction</option>
+                                    <option value="Non-Fiction">Non-Fiction</option>
+                                    <option value="Sci-Fi">Sci-Fi</option>
+                                    <option value="Fantasy">Fantasy</option>
+                                    <option value="Biography">Biography</option>
+                                    <option value="Romance">Romance</option>
+                                    <option value="Mystery">Mystery</option>
+                                    <option value="Educational">Educational</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <button
+                                class="btn btn-primary py-3 px-5 rounded-xl text-sm font-bold shadow-btn hover-lift transition-all flex align-center gap-2 whitespace-nowrap"
+                                onclick="app.openBookModal()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="12" x2="12" y1="5" y2="19" />
+                                    <line x1="5" x2="19" y1="12" y2="12" />
+                                </svg>
+                                Add New Book
+                            </button>
+                        </div>
+
+                        <div
+                            class="glass-panel border border-white/10 rounded-2xl overflow-hidden custom-scrollbar bg-white/5 shadow-glass table-container">
+                            <div class="overflow-x-auto w-full">
+                                <table class="w-full text-left border-collapse min-w-max zebra-table">
+                                    <thead
+                                        class="bg-black/20 border-b border-white/10 text-xs uppercase tracking-wider text-muted font-bold">
+                                        <tr>
+                                            <th class="px-6 py-4 rounded-tl-2xl">Title & Author</th>
+                                            <th class="px-6 py-4">Status</th>
+                                            <th class="px-6 py-4 text-right rounded-tr-2xl">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-books-list" class="text-sm divide-y divide-white/5">
+                                        <!-- Books Rendered Here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Empty State -->
+                            <div id="admin-books-empty"
+                                class="hidden p-10 flex flex-col align-center justify-center text-center">
+                                <div class="w-20 h-20 bg-white/5 rounded-full flex-center text-muted mb-4 shadow-inner">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.5">
+                                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                                    </svg></div>
+                                <h3 class="text-lg font-bold text-white mb-2">No Books Found</h3>
+                                <p class="text-sm text-muted mb-6 max-w-sm">Your library inventory is currently empty or
+                                    no books match your search.</p>
+                                <button class="btn btn-outline-primary py-2 px-6 rounded-lg font-bold"
+                                    onclick="app.openBookModal()">Add A Book</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- View: Users -->
+                    <div id="admin-view-users" class="view-content hidden fade-scale-in">
+                        <div
+                            class="glass-panel border border-white/10 rounded-2xl overflow-hidden custom-scrollbar bg-white/5 shadow-glass mt-4 table-container">
+                            <div class="overflow-x-auto w-full">
+                                <table class="w-full text-left border-collapse min-w-max zebra-table">
+                                    <thead
+                                        class="bg-black/20 border-b border-white/10 text-xs uppercase tracking-wider text-muted font-bold">
+                                        <tr>
+                                            <th class="px-6 py-4 rounded-tl-2xl">User Details</th>
+                                            <th class="px-6 py-4 text-right rounded-tr-2xl">Registered Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-users-list" class="text-sm divide-y divide-white/5">
+                                        <!-- Users Rendered Here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Empty State -->
+                            <div id="admin-users-empty"
+                                class="hidden p-10 flex flex-col align-center justify-center text-center">
+                                <div class="w-20 h-20 bg-white/5 rounded-full flex-center text-muted mb-4 shadow-inner">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.5">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                        <circle cx="9" cy="7" r="4" />
+                                    </svg></div>
+                                <h3 class="text-lg font-bold text-white mb-2">No Registered Users</h3>
+                                <p class="text-sm text-muted max-w-sm">Users will appear here once they create an
+                                    account.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- View: Borrowed Books -->
+                    <div id="admin-view-borrowed" class="view-content hidden fade-scale-in">
+                        <div
+                            class="glass-panel border border-white/10 rounded-2xl overflow-hidden custom-scrollbar bg-white/5 shadow-glass mt-4 table-container">
+                            <div class="overflow-x-auto w-full">
+                                <table class="w-full text-left border-collapse min-w-max zebra-table">
+                                    <thead
+                                        class="bg-black/20 border-b border-white/10 text-xs uppercase tracking-wider text-muted font-bold">
+                                        <tr>
+                                            <th class="px-6 py-4 rounded-tl-2xl">Book Title</th>
+                                            <th class="px-6 py-4">Borrower</th>
+                                            <th class="px-6 py-4">Borrow Date</th>
+                                            <th class="px-6 py-4">Due Date</th>
+                                            <th class="px-6 py-4 rounded-tr-2xl">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-issued-list" class="text-sm divide-y divide-white/5">
+                                        <!-- Borrowed Rendered Here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Empty State -->
+                            <div id="admin-issued-empty"
+                                class="hidden p-10 flex flex-col align-center justify-center text-center">
+                                <div class="w-20 h-20 bg-white/5 rounded-full flex-center text-muted mb-4 shadow-inner">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.5">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                        <path d="M16 13H8" />
+                                    </svg></div>
+                                <h3 class="text-lg font-bold text-white mb-2">No Active Borrows</h3>
+                                <p class="text-sm text-muted max-w-sm">There are no books currently issued to any
+                                    members.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- 5. User Dashboard -->
+        <section id="user-dashboard-page" class="page dashboard hidden h-screen w-screen flex fade-in-section">
+            <aside class="sidebar glass-sidebar flex flex-col w-64 border-r border-white/10 z-20 transition-transform">
+                <div class="p-6 border-b border-white/10 flex align-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-primary flex-center text-white font-bold">L</div>
+                    <span class="text-lg font-bold text-white tracking-wide">My<span
+                            class="text-primary font-normal">Library</span></span>
+                    <button class="menu-close sm-hidden ml-auto text-white bg-transparent border-0 cursor-pointer"
+                        onclick="app.toggleSidebar()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 6 6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <nav class="flex-1 p-4 overflow-y-auto flex flex-col gap-2">
+                    <p class="text-xs uppercase tracking-wider text-muted font-bold mb-2 ml-2">Discover</p>
+                    <button
+                        class="nav-btn active flex align-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left"
+                        onclick="app.switchUserView('browse', this)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                        </svg>
+                        Browse Books
+                    </button>
+                    <button
+                        class="nav-btn flex align-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left"
+                        onclick="app.switchUserView('shelf', this)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                            <path d="M3 6h18" />
+                            <path d="M16 10a4 4 0 0 1-8 0" />
+                        </svg>
+                        My Shelf
+                    </button>
+                    <div class="mt-auto pt-4 border-t border-white/10">
+                        <button
+                            class="nav-btn flex align-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all w-full text-left hover-bg-danger hover-text-danger text-danger border border-transparent hover-border-danger/50"
+                            onclick="app.logout()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" x2="9" y1="12" y2="12" />
+                            </svg>
+                            Switch Profile (Log Out)
+                        </button>
+                    </div>
+                </nav>
+            </aside>
+
+            <main class="flex-1 flex flex-col h-full overflow-hidden relative z-10 w-full">
+                <header class="h-20 glass-nav border-b border-white/10 flex align-center justify-between px-6 sm-px-10">
+                    <div class="flex align-center gap-4">
+                        <button class="menu-toggle sm-hidden text-white bg-transparent border-0 cursor-pointer"
+                            onclick="app.toggleSidebar()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="4" x2="20" y1="12" y2="12" />
+                                <line x1="4" x2="20" y1="6" y2="6" />
+                                <line x1="4" x2="20" y1="18" y2="18" />
+                            </svg>
+                        </button>
+                        <div>
+                            <h2 class="text-xl font-bold text-white mb-1" id="user-topbar-title">Browse Catalog</h2>
+                            <p class="text-xs text-muted">Find your next great read.</p>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown Navbar -->
+                    <div class="user-dropdown relative">
+                        <button
+                            class="user-avatar-btn flex align-center gap-3 bg-transparent border-0 cursor-pointer p-1 rounded-full hover-bg-white/5 transition-all"
+                            onclick="app.toggleDropdown('user-dropdown')">
+                            <div class="text-right hidden sm-block">
+                                <p class="text-sm font-bold text-white m-0 truncate max-w-[120px]"
+                                    id="user-full-username">User</p>
+                                <p class="text-xs text-primary m-0">Library Member</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full border-2 border-primary/50 flex-center bg-white/10 text-white font-bold text-sm backdrop-blur-sm shadow-md uppercase"
+                                id="user-avatar-initials">U</div>
+                            <svg class="text-muted hidden sm-block" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+                        <div id="user-dropdown"
+                            class="dropdown-menu absolute right-0 top-full mt-2 w-48 glass-panel border border-white/10 rounded-xl shadow-xl hidden flex-col py-2 z-50">
+                            <button
+                                class="dropdown-item flex align-center gap-2 px-4 py-2 text-sm text-danger hover-bg-white/10 transition-all bg-transparent border-0 w-full text-left cursor-pointer"
+                                onclick="app.logout()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" x2="9" y1="12" y2="12" />
+                                </svg>
+                                Log out
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="flex-1 overflow-y-auto p-4 sm-p-8 custom-scrollbar relative"
+                    onclick="app.closeDropdowns(event)">
+                    <!-- Browse View -->
+                    <div id="user-view-browse" class="view-content active fade-scale-in">
+                        <div class="flex flex-col sm-flex-row justify-center gap-4 mb-8 max-w-2xl mx-auto">
+                            <div class="search-box relative w-full sm-flex-1">
+                                <svg class="absolute left-4 top-1/2 transform-y-half text-muted" width="20" height="20"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <path d="m21 21-4.3-4.3" />
+                                </svg>
+                                <input type="text" id="user-search-book"
+                                    class="form-control glass-input pl-14 pr-4 py-3.5 w-full rounded-2xl text-md border border-white/10 shadow-lg text-white"
+                                    placeholder="Search the catalog by title or author..."
+                                    oninput="app.searchUserBooks()">
+                            </div>
+                            <div class="form-group relative select-wrapper min-w-[200px]">
+                                <select id="user-category-filter"
+                                    class="form-control glass-input px-4 py-3.5 rounded-2xl text-md border border-white/10 outline-none text-white cursor-pointer shadow-lg w-full"
+                                    onchange="app.searchUserBooks()">
+                                    <option value="">All Categories</option>
+                                    <option value="Fiction">Fiction</option>
+                                    <option value="Non-Fiction">Non-Fiction</option>
+                                    <option value="Sci-Fi">Sci-Fi</option>
+                                    <option value="Fantasy">Fantasy</option>
+                                    <option value="Biography">Biography</option>
+                                    <option value="Romance">Romance</option>
+                                    <option value="Mystery">Mystery</option>
+                                    <option value="Educational">Educational</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm-cols-2 lg-cols-3 xl-cols-4 gap-6" id="user-available-books">
+                            <!-- Books Cards Here -->
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="user-browse-empty"
+                            class="hidden p-10 flex flex-col align-center justify-center text-center mt-8">
+                            <div class="w-16 h-16 bg-white/5 rounded-full flex-center text-muted mb-4"><svg width="32"
+                                    height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                </svg></div>
+                            <h3 class="text-lg font-bold text-white mb-2">No Matching Books</h3>
+                            <p class="text-sm text-muted">Try adjusting your search query.</p>
+                        </div>
+                    </div>
+
+                    <!-- Shelf View -->
+                    <div id="user-view-shelf" class="view-content hidden fade-scale-in">
+                        <!-- Progress tracking -->
+                        <div
+                            class="glass-panel border border-white/10 p-6 rounded-2xl mb-8 flex flex-col sm-flex-row align-center justify-between gap-6 shadow-md bg-white/5">
+                            <div>
+                                <h3 class="font-bold text-white mb-1">Borrowing Limit</h3>
+                                <p class="text-sm text-muted m-0">You can borrow up to 3 books at a time.</p>
+                            </div>
+                            <div class="w-full sm-max-w-xs flex-1">
+                                <div class="flex justify-between text-xs font-bold mb-2">
+                                    <span class="text-primary"><span id="borrowed-count">0</span> Borrowed</span>
+                                    <span class="text-muted">Max 3 Limit</span>
+                                </div>
+                                <div class="h-2 w-full bg-black/30 rounded-full overflow-hidden shadow-inner">
+                                    <div class="h-full bg-gradient-primary transition-all duration-500 rounded-full"
+                                        id="borrow-progress" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm-cols-2 lg-cols-3 xl-cols-4 gap-6" id="user-my-books">
+                            <!-- Borrowed Book Cards Here -->
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="user-shelf-empty"
+                            class="hidden p-10 flex flex-col align-center justify-center text-center mt-8">
+                            <div class="w-20 h-20 bg-white/5 rounded-full flex-center text-muted mb-4 shadow-inner"><svg
+                                    width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                                </svg></div>
+                            <h3 class="text-lg font-bold text-white mb-2">Your Shelf is Empty</h3>
+                            <p class="text-sm text-muted mb-6 max-w-sm">You haven't borrowed any books. Head over to the
+                                catalog to find your next adventure.</p>
+                            <button class="btn btn-outline-primary py-2 px-6 rounded-lg font-bold"
+                                onclick="app.clickUserNav('browse')">Discover Books</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- Modals -->
+        <div class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden transition-opacity opacity-0"
+            id="modal-backdrop" onclick="app.closeAllModals()"></div>
+
+        <!-- Add/Edit Book Modal -->
+        <div class="modal fixed top-1/2 left-1/2 transform-center w-full max-w-md z-50 hidden transition-all"
+            id="book-modal">
+            <div class="glass-card border border-white/20 p-0 overflow-hidden shadow-2xl scale-in-anim bg-slate-800">
+                <div class="p-6 border-b border-white/10 flex justify-between align-center bg-white/5">
+                    <h3 class="text-lg font-bold text-white flex align-center gap-2">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                        </svg>
+                        <span id="book-modal-title">Add New Book</span>
+                    </h3>
+                    <button
+                        class="text-muted hover-text-white transition-all bg-transparent border-0 cursor-pointer p-1"
+                        onclick="app.closeModal('book-modal')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 6 6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <form id="book-form" onsubmit="app.saveBook(event)">
+                        <input type="hidden" id="book-id">
+                        <div class="form-group floating mb-6">
+                            <input type="text" id="book-title" required class="form-control bg-black/20"
+                                placeholder=" ">
+                            <label for="book-title">Book Title</label>
+                        </div>
+                        <div class="form-group floating mb-6">
+                            <input type="text" id="book-author" required class="form-control bg-black/20"
+                                placeholder=" ">
+                            <label for="book-author">Author Name</label>
+                        </div>
+                        <div class="form-group relative mb-8 select-wrapper">
+                            <select id="book-category" required
+                                class="form-control bg-black/20 text-white w-full rounded-xl px-4 py-3.5 border border-white/10 outline-none">
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-Fiction">Non-Fiction</option>
+                                <option value="Sci-Fi">Sci-Fi</option>
+                                <option value="Fantasy">Fantasy</option>
+                                <option value="Biography">Biography</option>
+                                <option value="Romance">Romance</option>
+                                <option value="Mystery">Mystery</option>
+                                <option value="Educational">Educational</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="flex justify-end gap-3">
+                            <button type="button"
+                                class="btn btn-outline-gray py-2 px-5 rounded-lg text-sm font-semibold"
+                                onclick="app.closeModal('book-modal')">Cancel</button>
+                            <button type="submit" id="save-book-btn"
+                                class="btn btn-primary py-2 px-6 rounded-lg text-sm font-bold shadow-btn hover-lift transition-all flex align-center justify-center min-w-[120px]">
+                                <span class="btn-text-content">Save Changes</span>
+                                <div class="btn-spinner hidden"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Borrow Book Modal -->
+        <div class="modal fixed top-1/2 left-1/2 transform-center w-full max-w-md z-50 hidden transition-all"
+            id="borrow-modal">
+            <div class="glass-card border border-white/20 p-0 overflow-hidden shadow-2xl scale-in-anim bg-slate-800">
+                <div class="p-6 border-b border-white/10 flex justify-between align-center bg-white/5">
+                    <h3 class="text-lg font-bold text-white flex align-center gap-2">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        Confirm Borrowing
+                    </h3>
+                    <button
+                        class="text-muted hover-text-white transition-all bg-transparent border-0 cursor-pointer p-1"
+                        onclick="app.closeModal('borrow-modal')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 6 6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <form id="borrow-form" onsubmit="app.confirmBorrow(event)">
+                        <input type="hidden" id="borrow-book-id">
+
+                        <div class="bg-primary/10 border border-primary/20 rounded-xl p-4 mb-6 flex align-start gap-4">
+                            <div class="w-10 h-10 bg-white/10 rounded flex-center text-primary/80 shrink-0"><svg
+                                    width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                                </svg></div>
+                            <div class="flex-1 overflow-hidden">
+                                <p class="text-xs text-primary font-bold uppercase tracking-wider mb-1">Selected Book
+                                </p>
+                                <h4 id="borrow-book-title-display" class="font-bold text-white truncate m-0">Title</h4>
+                                <p id="borrow-book-author-display" class="text-sm text-muted truncate m-0 mt-0.5">Author
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="form-group floating mb-8 w-full">
+                            <input type="date" id="borrow-deadline" required class="form-control bg-black/20"
+                                placeholder=" " min="">
+                            <label for="borrow-deadline">Return Due Date</label>
+                            <p class="text-xs text-muted mt-2">Maximum duration depends on library policy.</p>
+                        </div>
+
+                        <div class="flex justify-end gap-3">
+                            <button type="button"
+                                class="btn btn-outline-gray py-2 px-5 rounded-lg text-sm font-semibold"
+                                onclick="app.closeModal('borrow-modal')">Cancel</button>
+                            <button type="submit" id="confirm-borrow-btn"
+                                class="btn btn-primary py-2 px-6 rounded-lg text-sm font-bold shadow-btn hover-lift transition-all flex align-center justify-center min-w-[120px]">
+                                <span class="btn-text-content flex align-center gap-2">Confirm <svg width="16"
+                                        height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M5 12h14" />
+                                        <path d="m12 5 7 7-7 7" />
+                                    </svg></span>
+                                <div class="btn-spinner hidden"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle FAB -->
+    <button id="theme-toggle-btn" class="theme-fab" onclick="app.toggleTheme()" title="Toggle Light/Dark Theme">
+        <svg id="theme-icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" class="hidden"
+            stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg id="theme-icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+    </button>
+
+    <!-- Application Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
